@@ -50,7 +50,7 @@
 			var c = this;
 			b = a.Event("hide"), this.$element.trigger(b);
 			if (!this.isShown || b.isDefaultPrevented()) return;
-			this.isShown = !1, this.escape(), a(document).off("focusin.modal"), this.$element.removeClass("in").attr("aria-hidden", !0), a.support.transition && this.$element.hasClass("fade") ? this.hideWithTransition() : this.hideModal()
+			this.isShown = !1, this.escape(), a(document).off("focusin.modal"), this.$element[0].contains(document.activeElement) && document.activeElement.blur() /* @swizzle */, this.$element.removeClass("in").attr("aria-hidden", !0), a.support.transition && this.$element.hasClass("fade") ? this.hideWithTransition() : this.hideModal()
 		},
 		enforceFocus: function() {
 			var b = this;
@@ -130,7 +130,7 @@
 	function e(b) {
 		var c = b.attr("data-target"),
 			d;
-		c || (c = b.attr("href"), c = c && /#/.test(c) && c.replace(/.*(?=#[^\s]*$)/, "")), d = c && a(c);
+		c || (c = b.attr("href"), c = c && /#/.test(c) && c.replace(/.*(?=#[^\s]*$)/, "")), d = c && c !== "#" && a(c);
 		if (!d || !d.length) d = b.parent();
 		return d
 	}
